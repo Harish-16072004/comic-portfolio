@@ -42,6 +42,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             onClick={onClose}
             role="dialog"
             aria-modal="true"
+            aria-labelledby="project-modal-title"
         >
             <div
                 ref={modalCardRef}
@@ -74,7 +75,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
                 <div className="space-y-5 p-6">
                     <div>
-                        <h2 className="font-comic-display text-4xl leading-none sm:text-5xl">{project.title}</h2>
+                        <h2 id="project-modal-title" className="font-comic-display text-4xl leading-none sm:text-5xl">{project.title}</h2>
                         <p className="mt-3 border-[3px] border-[#111111] bg-[#FFF4B8] px-4 py-2.5 text-base font-bold leading-snug shadow-[4px_4px_0px_0px_#111111]">
                             {project.hook}
                         </p>

@@ -7,6 +7,7 @@ import {
   Mail,
   FileText,
   ArrowUpRight,
+  ExternalLink,
   Sparkles,
   RotateCcw,
   Award,
@@ -17,6 +18,7 @@ import {
   ORIGIN_STORY,
   SKILL_GROUPS,
   PROJECTS,
+  ARCHIVE_REPOS,
   HONORS_AND_EDU,
   type RoleId,
   type ProjectItem,
@@ -35,7 +37,7 @@ export function App() {
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  const roleList: RoleId[] = ['ALL', 'AI', 'DA', 'DS'];
+  const roleList: RoleId[] = ['ALL', 'AI', 'SWE', 'DA', 'DS'];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -401,8 +403,17 @@ export function App() {
                 return (
                     <article
                         key={project.id}
+                        tabIndex={0}
+                        role="button"
+                        aria-label={`Open ${project.title} details`}
                         onClick={() => setSelectedProject(project)}
-                        className={`comic-panel-interactive project-panel min-w-0 flex cursor-pointer flex-col overflow-hidden ${
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setSelectedProject(project);
+                          }
+                        }}
+                        className={`comic-panel-interactive project-panel min-w-0 flex cursor-pointer flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFE14D] ${
                             project.featured ? 'md:col-span-2' : ''
                         } ${highlighted ? 'opacity-100' : 'opacity-30 grayscale'}`}
                     >
@@ -475,6 +486,87 @@ export function App() {
                 );
               })}
             </div>
+
+            {/* Secondary / Utility Public Repositories Vault */}
+            <div className="comic-panel mt-8 overflow-hidden bg-[#FFFDF7]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-[#111111] bg-[#F5EFE0] px-5 py-3">
+                <div className="flex items-center gap-2">
+                  <span className="border-2 border-[#111111] bg-[#111111] px-2 py-0.5 font-comic-stamp text-[11px] text-[#FFE14D]">
+                    BACK-ISSUE VAULT
+                  </span>
+                  <h3 className="font-comic-display text-2xl leading-none tracking-wide">
+                    ADDITIONAL PUBLIC REPOSITORIES
+                  </h3>
+                </div>
+                <span className="font-mono-tech text-[11px] font-extrabold text-neutral-700">
+                  UTILITIES • CAMPUS PORTALS • EXPERIMENTS
+                </span>
+              </div>
+
+              <div className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-3">
+                {ARCHIVE_REPOS.map((repo) => (
+                    <div
+                        key={repo.id}
+                        className="comic-panel-sm flex flex-col justify-between gap-3 p-4"
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <span className="border-2 border-[#111111] bg-[#FFE14D] px-2 py-0.5 font-mono-tech text-[10px] font-extrabold">
+                            {repo.category}
+                          </span>
+                          <span className="font-mono-tech text-[10px] font-extrabold text-neutral-600">
+                            {repo.dateTag}
+                          </span>
+                        </div>
+                        <h4 className="font-comic-display mt-2 text-2xl leading-none">
+                          {repo.name}
+                        </h4>
+                        <p className="mt-2 text-sm font-bold leading-snug text-neutral-800">
+                          {repo.summary}
+                        </p>
+                        {repo.readmeNote && (
+                            <p className="mt-2 font-mono-tech text-[10px] font-bold text-neutral-600">
+                              Note: {repo.readmeNote}
+                            </p>
+                        )}
+                      </div>
+
+                      <div className="space-y-3 border-t-2 border-neutral-200 pt-2.5">
+                        <div className="flex flex-wrap gap-1">
+                          {repo.stack.map((tech) => (
+                              <span
+                                  key={tech}
+                                  className="border border-[#111111] bg-[#F5EFE0] px-1.5 py-0.5 font-mono-tech text-[10px] font-bold"
+                              >
+                                {tech}
+                              </span>
+                          ))}
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          <a
+                              href={repo.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="comic-btn inline-flex items-center gap-1 bg-[#111111] px-2.5 py-1 font-comic-stamp text-[10px] text-white"
+                          >
+                            <Code2 className="h-3 w-3 text-[#FFE14D]" /> GitHub
+                          </a>
+                          {repo.demoUrl && (
+                              <a
+                                  href={repo.demoUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="comic-btn inline-flex items-center gap-1 bg-[#FFE14D] px-2.5 py-1 font-comic-stamp text-[10px] text-[#111111]"
+                              >
+                                <ExternalLink className="h-3 w-3" /> Live
+                              </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                ))}
+              </div>
+            </div>
           </section>
 
           {/* ================= 5. HONORS, CERTIFICATION & EDUCATION ================= */}
@@ -519,7 +611,7 @@ export function App() {
                   SEND THE SIGNAL • LET&apos;S BUILD
                 </h2>
                 <p className="mt-2 text-base font-bold">
-                  Open to AI Software Engineer, Data Analyst, and Data Scientist roles in Chennai or Remote.
+                  Open to Software Engineer, AI Engineer, Data Analyst, and Data Scientist roles in Chennai or Remote.
                 </p>
               </div>
 

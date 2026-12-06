@@ -4,7 +4,7 @@ A comic-book-inspired personal portfolio built with React, TypeScript, Vite, Tai
 
 ## Features
 
-- Role lenses for AI Software Engineering, Data Analysis, and Data Science
+- Role lenses for AI Engineering, Backend & Full-Stack, Data & SQL, and ML & Data Science
 - Skill-based project highlighting
 - Animated sections and scroll progress using GSAP
 - Project detail modals with technology stacks and links

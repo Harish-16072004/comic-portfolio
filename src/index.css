@@ -63,6 +63,12 @@
   background-size: 10px 10px;
 }
 
+.bg-halftone-blue {
+  background-color: #2563EB;
+  background-image: radial-gradient(#11111128 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
 .bg-action-burst {
   background: repeating-conic-gradient(
           from 0deg,
